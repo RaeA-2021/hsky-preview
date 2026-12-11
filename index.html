@@ -308,13 +308,28 @@ a:hover .more svg,.more:hover svg{transform:translateX(8px)}
 .send button:hover{background:var(--accent)}
 .send output{font-size:15px;color:var(--accent)}
 
+/* 센터 3개, 업무분야 9개에 맞춘 배치 */
+.ctr .wrap{display:block}
+.ctr-head{display:flex;align-items:flex-end;gap:46px;padding-bottom:64px}
+.ctr .side-desc{color:#a9b4c8}
+.ctr-cards{grid-template-columns:repeat(3,1fr);gap:24px;padding-top:0}
+.ctr-card{padding:42px 36px 36px;min-height:420px}
+.ctr-card h3{font-size:27px}
+.biz-grid{grid-template-columns:repeat(5,1fr);gap:20px}
+.bz{padding:46px 14px 34px}
+.bz h3{font-size:21.5px}
+.bz.is-cta{padding:42px 24px 34px}
+.tabs ul{justify-content:flex-start;width:max-content;margin:0 auto;gap:36px}
+
 /* ───────── 반응형 ───────── */
 @media (max-width:1180px){
   :root{--pad:40px}
   .gnb>li>a{padding:10px 16px;font-size:15.5px}
   .sec-head h2{font-size:48px}
   .ctr .wrap{grid-template-columns:1fr;gap:0}
-  .ctr-cards{padding-top:56px}
+  .ctr-cards{padding-top:0}
+  .ctr-card{padding:34px 26px 30px}.ctr-card h3{font-size:23px}
+  .bz.is-cta{grid-column:1/-1;min-height:0}
   .ctr .sec-head .desc{margin-top:22px}
   .biz-grid{grid-template-columns:repeat(3,1fr)}
   .loc-grid{grid-template-columns:340px 1fr}
@@ -343,9 +358,9 @@ a:hover .more svg,.more:hover svg{transform:translateX(8px)}
   .sec-head h2{font-size:38px}.sec-head .ko{font-size:19px}
   .sec-head .desc{font-size:15px}
   .ctr{padding-bottom:80px}.ctr .sec-head{padding-top:96px}
-  .ctr-cards{grid-template-columns:1fr;gap:18px;padding-top:40px}
+  .ctr-cards{grid-template-columns:1fr;gap:18px;padding-top:0}
   .ctr-card{padding:34px 28px 30px;min-height:0}.ctr-card h3{font-size:25px}
-  .pro-head,.biz-head{display:block;padding-bottom:40px}
+  .pro-head,.biz-head,.ctr-head{display:block;padding-bottom:40px}
   .side-desc{padding:18px 0 0;font-size:15px}
   .pro-band{background:linear-gradient(to bottom,transparent 0,transparent 160px,var(--navy) 160px);padding-bottom:70px}
   .pro-row{grid-template-columns:1fr 1fr;gap:18px 14px}
@@ -357,7 +372,7 @@ a:hover .more svg,.more:hover svg{transform:translateX(8px)}
   .biz-grid{grid-template-columns:1fr 1fr;gap:12px}
   .bz{padding:30px 10px 24px;min-height:210px}.bz h3{font-size:18.5px}.bz svg.ic{width:48px;height:48px;margin:16px 0 18px}
   .bz .more{font-size:12px;gap:8px}.bz .more svg{width:30px}
-  .bz.is-cta{padding:28px 16px 24px}.bz.is-cta h3{font-size:17px}.bz.is-cta p{display:none}.bz.is-cta .en{font-size:12px}
+  .bz.is-cta{grid-column:auto;padding:28px 16px 24px}.bz.is-cta h3{font-size:17px}.bz.is-cta p{display:none}.bz.is-cta .en{font-size:12px}
   .loc-grid{grid-template-columns:1fr;gap:0}
   .loc dl{margin-top:36px}.loc dd{font-size:17px}
   .map{margin:36px calc(var(--pad) * -1) 0;height:380px}
@@ -433,10 +448,9 @@ a:hover .more svg,.more:hover svg{transform:translateX(8px)}
 
   <section class="ctr">
     <div class="wrap">
-      <div class="sec-head rv">
-        <h2>Project<br>Center</h2>
-        <p class="ko">센터</p>
-        <p class="desc">한 가지 문제를 처음부터 끝까지 맡기 위해,<br>분야가 다른 변호사들이 한 팀으로 움직입니다.</p>
+      <div class="ctr-head">
+        <div class="sec-head rv"><h2>Project Center</h2><p class="ko">센터</p></div>
+        <p class="side-desc rv d1">한 가지 문제를 처음부터 끝까지 맡기 위해, 분야가 다른 변호사들이 한 팀으로 움직입니다.</p>
       </div>
       <div class="ctr-cards" id="homeCenters"></div>
     </div>
@@ -610,7 +624,15 @@ var PRACTICE = [
   { id:'succession', name:'상속·가업승계', icon:'tree', who:['syg','ksw','hch','lds'], center:'succession',
     body:['상속·가업승계 분야는|개인의 재산과 회사의 지분을 다음 세대에 넘기는 과정을 다룹니다. 유언과 증여, 지분 구조의 정리, 회사의 매각, 그리고 상속인 사이의 분쟁이 포함됩니다.',
           '법무법인 HSKY는|미래상속승계센터를 두고 승계와 매각을 함께 놓고 검토합니다.'],
-    list:['유언장 작성, 유언대용신탁 설계','가업승계를 위한 지분 구조 설계','승계의 대안으로서의 회사 매각(M&A)','상속재산분할, 유류분 분쟁','상속 부동산의 정리와 처분'] }
+    list:['유언장 작성, 유언대용신탁 설계','가업승계를 위한 지분 구조 설계','승계의 대안으로서의 회사 매각(M&A)','상속재산분할, 유류분 분쟁','상속 부동산의 정리와 처분'] },
+  { id:'family', name:'가사', icon:'home', who:[],
+    body:['가사 분야는|이혼과 재산분할, 위자료, 친권과 양육권, 양육비, 면접교섭 등 가족 사이의 법률문제를 다룹니다. 감정이 깊이 얽힌 사건인 만큼, 법적으로 얻을 수 있는 것과 없는 것을 처음에 분명히 하는 일이 중요합니다.',
+          '법무법인 HSKY는|회사 지분이나 부동산이 포함된 재산분할처럼 재산 관계가 복잡한 사건을 기업과 부동산을 맡는 변호사가 함께 검토합니다.'],
+    list:['협의이혼, 재판상 이혼','재산분할, 위자료 청구','친권·양육권, 양육비, 면접교섭','사실혼 관계 해소, 혼인 무효·취소','성년후견, 한정후견','상속재산분할, 유류분'] },
+  { id:'school', name:'학교폭력', icon:'book', who:[], center:'school',
+    body:['학교폭력 분야는|학교폭력 신고 이후의 사안 조사, 학교폭력대책심의위원회의 심의, 조치 결정과 그에 대한 불복 절차를 다룹니다. 같은 사안으로 소년·형사 사건이나 손해배상 청구가 함께 진행되는 경우가 많습니다.',
+          '법무법인 HSKY는|학폭전문센터를 두고 심의 준비부터 불복, 관련 형사·민사 절차까지 한 흐름으로 수행합니다.'],
+    list:['학교폭력대책심의위원회 의견서 작성과 출석 대응','피해 학생 보호조치, 가해 학생 조치 관련 자문','조치 결정에 대한 행정심판, 행정소송, 집행정지','관련 소년보호사건, 형사 사건','손해배상 청구'] }
 ];
 var CENTERS = [
   { id:'succession', no:'01', name:'미래상속승계센터', en:'Succession Center',
@@ -630,7 +652,16 @@ var CENTERS = [
           '미래노동전문센터는 사실관계 조사, 징계와 해고의 절차, 노동위원회와 법원에서의 대응을 한 팀이 이어서 수행합니다. 사건이 끝난 뒤에는 같은 문제가 반복되지 않도록 규정과 계약서를 정비합니다.'],
     who:[['스타트업·중소기업','인사 담당 조직이 작아 외부 점검이 필요한 회사'],['조사가 필요한 회사','직장 내 괴롭힘, 임직원 비위 신고가 접수된 회사'],['분쟁의 당사자','해고, 징계, 임금 문제로 다툼이 생긴 분']],
     steps:[['점검','근로계약서, 취업규칙, 임금체계를 살펴 위험한 부분을 찾습니다.'],['조사','신고가 접수되면 당사자 면담과 자료 검토로 사실관계를 확정합니다.'],['대응','징계·해고 절차를 자문하고 노동위원회와 법원 사건을 수행합니다.'],['정비','사건이 끝나면 규정과 계약서를 고쳐 재발을 막습니다.']],
-    people:['syg','lds'] }
+    people:['syg','lds'] },
+  { id:'school', no:'03', name:'학폭전문센터', en:'School Violence Center',
+    sum:'심의위원회에 나가기 전의 준비부터 조치에 대한 불복, 함께 진행되는 형사·민사 절차까지 한 팀이 맡습니다.',
+    pts:['학교폭력대책심의위원회 대응','조치에 대한 행정심판·행정소송','관련 소년·형사 사건, 손해배상'],
+    lead:'아이의 일은 처음 정리한 사실관계가 끝까지 갑니다. 심의 전부터 함께 준비합니다.',
+    body:['학교폭력 사안은 사안 조사, 교육지원청 학교폭력대책심의위원회의 심의, 조치 결정으로 이어지고, 결과는 학교생활기록부에 남을 수 있습니다. 절차가 빠르게 진행되므로 초기에 사실관계를 정리하고 진술과 자료를 준비하는 일이 중요합니다.',
+          '학폭전문센터는 피해 학생 쪽이든 가해 학생으로 지목된 쪽이든, 사안 조사 단계부터 심의위원회 출석, 조치에 대한 행정심판과 행정소송, 함께 진행되는 소년·형사 사건과 손해배상 청구까지 이어서 수행합니다.'],
+    who:[['피해 학생과 보호자','보호조치와 가해 학생에 대한 조치를 요청하려는 분'],['가해 학생으로 지목된 학생과 보호자','사실과 다르거나 지나친 조치가 걱정되는 분'],['조치 결정을 받은 분','결정에 불복해 행정심판이나 소송을 검토하는 분']],
+    steps:[['사실 정리','면담과 자료 검토로 사실관계를 시간 순서대로 정리합니다.'],['심의 준비','의견서와 증거를 내고 심의위원회 출석을 준비합니다.'],['불복','조치 결정에 대해 행정심판, 행정소송, 집행정지를 진행합니다.'],['관련 절차','소년·형사 사건과 손해배상 청구에 함께 대응합니다.']],
+    people:[] }
 ];
 var CREDITS = [
   ['첫 화면','kallerna','CC BY-SA 4.0'],['법인 소개','Takipoint123','CC BY-SA 4.0'],['업무분야','Mrbn56','CC BY-SA 3.0'],['센터','Dietmar Rabich','CC BY-SA 4.0']
@@ -645,7 +676,9 @@ var ICON = {
   building:'<path d="M12 54V16l22-7v45M34 24l18 5v25M8 54h48"/><path d="M19 23h8M19 31h8M19 39h8M19 47h8M40 36h6M40 44h6"/>',
   scale:'<path d="M32 10v44M20 54h24M12 18h40"/><path d="M12 18L5 36h14zM52 18l-7 18h14z"/><path d="M5 36a7 5 0 0 0 14 0M45 36a7 5 0 0 0 14 0"/><circle cx="32" cy="10" r="2.4"/>',
   people:'<circle cx="32" cy="19" r="8"/><path d="M16 54v-6c0-8 7-13 16-13s16 5 16 13v6"/><circle cx="12" cy="27" r="5"/><path d="M3 50v-3c0-5 3-8 8-9"/><circle cx="52" cy="27" r="5"/><path d="M61 50v-3c0-5-3-8-8-9"/>',
-  tree:'<rect x="24" y="8" width="16" height="12"/><rect x="6" y="44" width="16" height="12"/><rect x="42" y="44" width="16" height="12"/><path d="M32 20v12M14 44v-12h36v12"/>'
+  tree:'<rect x="24" y="8" width="16" height="12"/><rect x="6" y="44" width="16" height="12"/><rect x="42" y="44" width="16" height="12"/><path d="M32 20v12M14 44v-12h36v12"/>',
+  home:'<path d="M7 31L32 10l25 21M14 26v28h36V26"/><path d="M26 54V39h12v15"/>',
+  book:'<path d="M32 18v36"/><path d="M32 18c-6-5-14-6-24-6v36c10 0 18 1 24 6"/><path d="M32 18c6-5 14-6 24-6v36c-10 0-18 1-24 6"/>'
 };
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function person(id){return PEOPLE.filter(function(p){return p.id===id})[0]}
