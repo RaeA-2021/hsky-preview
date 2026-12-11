@@ -712,8 +712,7 @@ function renderPractice(id){
     '<div class="rv"><p class="lb">Field of Work</p><h2>'+esc(a.name).replace('·','·<wbr>')+'</h2></div>'+
     '<div class="txt rv d1">'+body+
     '<div class="box"><button type="button" aria-expanded="true">주요 업무<svg viewBox="0 0 16 16"><path d="M2 5l6 6 6-6" fill="none" stroke="#fff" stroke-width="1.6"/></svg></button><ul>'+a.list.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div>'+
-    '<div class="rel"><p class="t">담당 변호사</p><ul>'+whoLinks(a.who)+'</ul></div>'+
-    (ctr?'<div class="rel" style="margin-top:12px"><p class="t">관련 센터</p><ul><li><a href="#center-'+ctr.id+'">'+ctr.name+' <small>바로가기</small></a></li></ul></div>':'')+
+        (ctr?'<div class="rel"><p class="t">관련 센터</p><ul><li><a href="#center-'+ctr.id+'">'+ctr.name+' <small>바로가기</small></a></li></ul></div>':'')+
     '</div>';
   var on = document.querySelector('#practiceTabs .is-on'); if(on && on.scrollIntoView) on.scrollIntoView({block:'nearest',inline:'center'});
 }
@@ -727,8 +726,7 @@ function renderCenter(id){
     '<div class="txt rv d1"><p class="lead">'+c.lead+'</p>'+c.body.map(function(t){return '<p>'+t+'</p>'}).join('')+
     '<h3>이런 분들을 돕습니다</h3><ul class="who">'+c.who.map(function(w){return '<li><b>'+w[0]+'</b><span>'+w[1]+'</span></li>'}).join('')+'</ul></div></div></div>'+
     '<section class="steps"><div class="wrap"><h3 class="rv">Process</h3><p class="ko rv">진행 순서</p><ol>'+c.steps.map(function(s,i){return '<li class="rv d'+i+'"><span class="n">STEP 0'+(i+1)+'</span><h4>'+s[0]+'</h4><p>'+s[1]+'</p></li>'}).join('')+'</ol></div></section>'+
-    '<div class="wrap" style="padding-top:90px"><div class="rel" style="margin-top:0"><p class="t">담당 변호사</p><ul>'+whoLinks(c.people)+'</ul></div></div>'+
-    '<div class="cta-band"><div class="wrap"><p class="rv">상황을 알려 주시면 담당 변호사가 직접 연락드립니다.</p><a class="rv d1" href="#contact-form">상담 문의</a></div></div>';
+        '<div class="cta-band"><div class="wrap"><p class="rv">상황을 알려 주시면 담당 변호사가 직접 연락드립니다.</p><a class="rv d1" href="#contact-form">상담 문의</a></div></div>';
 }
 
 /* ───────── 이미지 넣기, 등장 효과 ───────── */
