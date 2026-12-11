@@ -134,6 +134,11 @@ a:hover .more svg,.more:hover svg{transform:translateX(8px)}
 .pf:nth-child(3) .pf-img{aspect-ratio:33/50}
 .pf-img img{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;transform:translateX(-50%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .pf:hover .pf-img img{transform:translateX(-50%) scale(1.035)}
+.pf-img img.is-cover{left:0;top:0;bottom:auto;width:100%;height:100%;object-fit:cover;object-position:50% 12%;transform:none}
+.pf:hover .pf-img img.is-cover,.pl:hover .pf-img img.is-cover{transform:scale(1.035)}
+.pf-img.has-cover::after{content:"";position:absolute;inset:45% 0 0 0;background:linear-gradient(to bottom,rgba(22,26,36,0),rgba(22,26,36,.62));pointer-events:none}
+.pf-img.has-cover .more{z-index:1}
+.pf-img.has-cover{outline:1px solid rgba(20,26,40,.12);outline-offset:-1px}
 .pf-img .glyph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:300;font-size:150px;color:rgba(255,255,255,.1);padding-bottom:40px}
 .pf-img .soon{position:absolute;left:0;right:0;top:36px;text-align:center;font-family:var(--latin);font-size:11.5px;letter-spacing:.34em;color:rgba(255,255,255,.38)}
 .pf-img .more{position:absolute;left:34px;bottom:34px;color:#fff}
@@ -555,21 +560,21 @@ var PEOPLE = [
     career:[['2027 ~','법무법인 HSKY 변호사'],['2022 ~ 2027','토스(비바리퍼블리카) 사내변호사'],['2020 ~ 2022','법무법인 KL파트너스 변호사'],['2018 ~ 2020','법무법인 기현 변호사']],
     work:['주식양수도, 영업양수도, 합병 등 M&A 거래','투자계약, 주주간계약 협상과 작성','스타트업 설립부터 투자 유치까지의 자문','경영권·주주 분쟁','가업승계를 위한 지분 구조 설계와 매각'],
     centers:['succession','labor'] },
-  { id:'ksw', name:'김승욱', glyph:'김', field:'기업자문 · M&A',
+  { id:'ksw', name:'김승욱', glyph:'김', photo:'ksw', cover:true, field:'기업자문 · M&A',
     tags:['기업자문','M&A','스타트업·투자'],
     intro:'기업자문과 M&A를 맡고 있습니다.',
     edu:[['','서울대학교 법학전문대학원']],
     career:[['2027 ~','법무법인 HSKY 변호사'],['','세이지']],
     work:['M&A 거래 자문과 실사','투자계약, 주주간계약','회사 운영 전반에 관한 정기 자문'],
     centers:['succession'] },
-  { id:'hch', name:'허찬회', glyph:'허', field:'부동산',
+  { id:'hch', name:'허찬회', glyph:'허', photo:'hch', cover:true, field:'부동산',
     tags:['부동산·건설'],
     intro:'부동산 거래와 분쟁을 맡고 있습니다.',
     edu:[['','서울대학교 법학전문대학원']],
     career:[['2027 ~','법무법인 HSKY 변호사'],['','법무법인(유한) 태평양 변호사']],
     work:['부동산 매매, 임대차 거래 자문','개발사업과 공사 관련 계약','부동산 관련 소송'],
     centers:['succession'] },
-  { id:'lds', name:'이다솔', glyph:'이', field:'소송',
+  { id:'lds', name:'이다솔', glyph:'이', photo:'lds', cover:true, field:'소송',
     tags:['민사·형사 소송','경영권·주주 분쟁'],
     intro:'민사, 형사, 행정 소송을 맡고 있습니다.',
     edu:[['','서울대학교 법학전문대학원']],
@@ -645,8 +650,8 @@ var ICON = {
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function person(id){return PEOPLE.filter(function(p){return p.id===id})[0]}
 function portrait(p, more){
-  var inner = p.photo ? '<img data-asset="'+p.photo+'" alt="'+p.name+' 변호사">' : '<span class="soon">PROFILE</span><span class="glyph">'+p.glyph+'</span>';
-  return '<div class="pf-img">'+inner+(more?'<span class="more">MORE VIEW '+ARROW+'</span>':'')+'</div>';
+  var inner = p.photo ? '<img'+(p.cover?' class="is-cover"':'')+' data-asset="'+p.photo+'" alt="'+p.name+' 변호사">' : '<span class="soon">PROFILE</span><span class="glyph">'+p.glyph+'</span>';
+  return '<div class="pf-img'+(p.cover?' has-cover':'')+'">'+inner+(more?'<span class="more">MORE VIEW '+ARROW+'</span>':'')+'</div>';
 }
 function whoLinks(ids){
   return ids.map(function(id){var p=person(id);return '<li><a href="#people-'+p.id+'">'+p.name+' 변호사 <small>'+esc(p.field)+'</small></a></li>'}).join('');
@@ -766,7 +771,7 @@ document.getElementById('askForm').onsubmit=function(e){e.preventDefault();docum
 window.addEventListener('scroll',onScroll,{passive:true});
 window.addEventListener('hashchange',route);
 </script>
-<script>window.ASSETS={"hero":"img/hero.webp","about":"img/about.webp","practice":"img/practice.webp","people":"img/people.webp","room":"img/room.webp","glass":"img/glass.webp","syg":"img/syg.webp"};</script>
+<script>window.ASSETS={"hero":"img/hero.webp","about":"img/about.webp","practice":"img/practice.webp","people":"img/people.webp","room":"img/room.webp","glass":"img/glass.webp","syg":"img/syg.webp","ksw":"img/ksw.webp","hch":"img/hch.webp","lds":"img/lds.webp"};</script>
 <script>renderStatic();route();</script>
 </body>
 </html>
