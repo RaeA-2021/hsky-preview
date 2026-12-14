@@ -368,6 +368,9 @@ a:hover .more svg,.more:hover svg{transform:translateX(8px)}
 .plan.is-mid a:hover{background:var(--accent);border-color:var(--accent)}
 
 /* 서울대 로스쿨 문구 */
+.pl-say{text-align:center;margin:-20px 0 64px}
+.pl-say b{display:block;font-size:27px;font-weight:800;color:#171b23;letter-spacing:-.03em}
+.pl-say p{margin-top:8px;font-size:17.5px;color:#5b616c}
 .hero-sub{margin-top:26px;font-size:clamp(16px,1.3vw,19.5px);font-weight:400;letter-spacing:.08em;opacity:.92}
 .pro-say{font-family:var(--sans);font-weight:400;font-size:17.5px;color:#4a505a;line-height:1.7;letter-spacing:-.02em;padding-bottom:30px}
 .pro-say b{display:block;font-size:23px;font-weight:800;color:#171b23;letter-spacing:-.03em;margin-bottom:4px}
@@ -511,6 +514,7 @@ a:hover .more svg,.more:hover svg{transform:translateX(8px)}
   .sb-l{padding:30px 26px 26px}.sb-l h3{font-size:25px}.sb-l .more{padding-top:20px}
   .sb-r{grid-template-columns:1fr 1fr}.sb-r li{padding:22px 22px 24px;border-bottom:1px solid rgba(255,255,255,.1)}.sb-r li:nth-child(2n){border-right:0}.sb-r b{font-size:17px;margin-top:8px}
   .cc{min-height:0}.cc .go{padding-top:14px}
+  .pl-say{margin:0 0 36px;text-align:left}.pl-say b{font-size:20px;line-height:1.45}.pl-say p{font-size:15.5px}
   .hero-sub{margin-top:18px;font-size:15px;letter-spacing:.02em}.pro-say{font-size:15.5px}.pro-say b{font-size:18.5px}
   .cases-sec{padding-bottom:70px}.cases-sec .sec-head{padding-top:90px}
   .cs-grid{grid-template-columns:1fr;gap:14px}.cs{min-height:0;padding:26px 24px 24px}
@@ -997,7 +1001,7 @@ function renderSub(){
 function renderPeople(id){
   var el = document.getElementById('peopleBody'), p = id && person(id);
   if(!p){
-    el.innerHTML = '<div class="pl-grid">'+PEOPLE.map(function(q,i){
+    el.innerHTML = '<div class="pl-say rv"><b>서울대 로스쿨 출신 대표변호사들이 직접 전담합니다.</b><p>격이 다른 법률서비스를 위해 법무법인 HSKY를 세웠습니다.</p></div><div class="pl-grid">'+PEOPLE.map(function(q,i){
       return '<a class="pl rv d'+(i%4)+'" href="#people-'+q.id+'">'+portrait(q,true)+'<h3>'+q.name+'<small>변호사</small></h3><p>'+esc(q.field)+'</p></a>';
     }).join('')+'</div>';
     return;
