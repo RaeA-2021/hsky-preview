@@ -534,6 +534,79 @@ a:hover .more svg,.more:hover svg{transform:translateX(8px)}
   .send{flex-direction:column;align-items:flex-start}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+/* ═══ 다듬기 (2026. 12. 15.): 움직임, 글자 대비, 간격, 정렬. 전 페이지 공통 ═══ */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+
+/* 1. 움직임: 등장 0.9초 → 0.5초, 이동 26px → 12px, 차례 간격도 절반 */
+.rv{transition:opacity .5s var(--ease-out),transform .5s var(--ease-out)}
+.rv:not(.is-in){transform:translateY(12px)}
+.rv.d1{transition-delay:.06s}
+.rv.d2{transition-delay:.12s}
+.rv.d3{transition-delay:.18s}
+/* 누를 수 있는 것은 반응을 빠르게(0.2초대), 바뀌는 속성만 지정 */
+.cc,.sb,.bz,.hero-links a,.plan a,.cta-band a,.send button,.rel a,.map-in .lk a,.pill,.gnb>li.cta>a{transition:opacity .5s var(--ease-out),transform .22s var(--ease-out),box-shadow .22s var(--ease-out),background-color .2s,border-color .2s,color .2s}
+.pf-img img{transition:transform .4s var(--ease-out),filter .3s}
+.more svg,.cc .go svg{transition:transform .22s var(--ease-out)}
+.cc:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(5,10,22,.24)}
+.pf:hover .pf-img img.is-cover,.pl:hover .pf-img img.is-cover{transform:scale(1.02)}
+/* 누르는 순간 살짝 줄어든다 */
+.cc:active,.sb:active,.bz:active,.hero-links a:active,.plan a:active,.cta-band a:active,.send button:active,.rel a:active,.pill:active,.gnb>li.cta>a:active{transform:scale(.985)}
+/* 터치 화면에서는 올림 효과가 남지 않게 */
+@media (hover:none){
+  .cc:hover{transform:none;box-shadow:none}
+  .pf:hover .pf-img img.is-cover,.pl:hover .pf-img img.is-cover{transform:none}
+  .bz:not(.is-cta):hover{background:#fff;border-color:#c9ced7}
+  .bz:not(.is-cta):hover h3{color:#171b23}
+  .bz:not(.is-cta):hover svg.ic{stroke:#1b1f27}
+  .bz:not(.is-cta):hover .more{color:#7d8490}
+}
+
+/* 2. 글자 대비: 흐린 회색 설명글을 읽히는 색으로 */
+.side-desc,.sec-head .desc{color:#565c67}
+.ctr .side-desc{color:#c6cfe0}
+.cc .en{color:#6a717d}
+
+/* 3. 첫 화면 대문: 넓게 벌린 자간을 줄이고, 주된 버튼 하나를 채움 */
+.hero h1{letter-spacing:.04em;margin-right:0;font-size:clamp(26px,3.2vw,47px);line-height:1.5}
+.hero-links a:last-child{background:#fff;color:var(--navy);border-color:#fff;font-weight:700}
+.hero-links a:last-child:hover{background:transparent;color:#fff}
+
+/* 4. 구성원: 첫 화면은 사진 높이와 비율을 맞추고, 첫 화면과 목록은 흑백으로 통일(올리면 원색). 상세 화면은 원색 */
+.pf:nth-child(n){margin-top:0}
+.pf:nth-child(n) .pf-img{aspect-ratio:3/4}
+.pf .pf-img img,.pl .pf-img img{filter:grayscale(1) contrast(1.05)}
+.pf:hover .pf-img img,.pl:hover .pf-img img{filter:none}
+
+@media (min-width:861px){
+  /* 5. 섹션 간격을 한 기준으로: 제목 위 110px, 섹션 아래 110px */
+  .pro .sec-head,.biz .sec-head,.loc .sec-head{padding-top:110px}
+  .pro .sec-head::before,.biz .sec-head::before,.loc .sec-head::before{height:82px}
+  .pro-head,.biz-head{padding-bottom:48px}
+  .pro-band{background:linear-gradient(to bottom,transparent 0,transparent 210px,var(--navy) 210px,var(--navy) 100%);padding-bottom:96px}
+  .biz{padding-bottom:110px}
+  .loc{padding-bottom:110px}
+  .map{margin-top:110px}
+  .body{padding-bottom:120px}
+  .steps,.plan-sec{padding-bottom:110px}
+
+  /* 6. 법무팀 구독 띠: 오른쪽 칸의 빈 아래쪽을 없애고 높이를 맞춤 */
+  .sb-l{padding:34px 44px 32px}
+  .sb-l .more{padding-top:22px}
+  .sb-r li{padding:30px;display:flex;flex-direction:column;justify-content:center}
+  .sb-r b{margin-top:8px}
+
+  /* 7. 주요 업무: 칸을 낮추고, 칸마다 반복되던 MORE VIEW 글자는 화살표만 남김 */
+  .bz{min-height:224px;padding:38px 14px 28px}
+  .bz svg.ic{width:52px;height:52px;margin:20px 0 22px}
+  .bz:not(.is-cta) .more{font-size:0;gap:0}
+  .bz.is-cta{min-height:224px;padding:36px 28px 28px}
+  .bz.is-cta h3{margin-top:8px}
+  .bz.is-cta p{margin-top:8px}
+  .bz.is-cta .more{padding-top:18px}
+}
+@media (max-width:860px){
+  .hero h1{letter-spacing:.02em;margin-right:0;font-size:25px}
+}
 </style>
 </head>
 <body>
