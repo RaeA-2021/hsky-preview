@@ -818,25 +818,25 @@ var PEOPLE = [
     tags:['기업자문','M&A','스타트업·투자'],
     intro:'기업자문과 M&A를 맡고 있습니다.',
     edu:[['','서울대학교 법학전문대학원']],
-    career:[['2027 ~','법무법인 HSKY 변호사'],['','세이지']],
+    career:[['2027 ~','법무법인 HSKY 대표변호사'],['','세이지']],
     work:['M&A 거래 자문과 실사','투자계약, 주주간계약','회사 운영 전반에 관한 정기 자문'] },
   { id:'syg', name:'송영광', glyph:'송', photo:'syg', cover:true, field:'기업법무 · M&A',
     tags:['기업자문','M&A','스타트업·투자','경영권·주주 분쟁'],
     intro:'로펌에서 기업자문과 M&A를, 토스 법무팀에서 인수·투자 거래를 맡았습니다. 거래 상대방의 변호사와 회사 안의 담당자 양쪽 자리에서 일한 경험으로, 계약서의 문구가 사업에 어떤 결과를 가져오는지를 먼저 봅니다.',
     edu:[['','서울대학교 법학전문대학원'],['','서울대학교 공과대학 재료공학부']],
-    career:[['2027 ~','법무법인 HSKY 변호사'],['2022 ~ 2027','토스(비바리퍼블리카) 사내변호사'],['2020 ~ 2022','법무법인 KL파트너스 변호사'],['2018 ~ 2020','법무법인 기현 변호사']],
+    career:[['2027 ~','법무법인 HSKY 대표변호사'],['2022 ~ 2027','토스(비바리퍼블리카) 사내변호사'],['2020 ~ 2022','법무법인 KL파트너스 변호사'],['2018 ~ 2020','법무법인 기현 변호사']],
     work:['주식양수도, 영업양수도, 합병 등 M&A 거래','투자계약, 주주간계약 협상과 작성','스타트업 설립부터 투자 유치까지의 자문','경영권·주주 분쟁','가업승계를 위한 지분 구조 설계와 매각'] },
   { id:'lds', name:'이다솔', glyph:'이', photo:'lds', cover:true, field:'노동 · 송무',
     tags:['인사노무','민사·형사 소송','경영권·주주 분쟁'],
     intro:'노동 사건과 민사, 형사, 행정 소송을 맡고 있습니다.',
     edu:[['','서울대학교 법학전문대학원']],
-    career:[['2027 ~','법무법인 HSKY 변호사'],['','법무법인(유한) 바른 변호사']],
+    career:[['2027 ~','법무법인 HSKY 대표변호사'],['','법무법인(유한) 바른 변호사']],
     work:['징계·해고, 임금 등 노동 사건','민사 본안 소송과 가처분, 가압류','형사 고소 대리와 변호','행정소송, 행정심판'] },
   { id:'hch', name:'허찬회', glyph:'허', photo:'hch', cover:true, field:'부동산',
     tags:['부동산·건설'],
     intro:'부동산 거래와 분쟁을 맡고 있습니다.',
     edu:[['','서울대학교 법학전문대학원']],
-    career:[['2027 ~','법무법인 HSKY 변호사'],['','법무법인(유한) 태평양 변호사']],
+    career:[['2027 ~','법무법인 HSKY 대표변호사'],['','법무법인(유한) 태평양 변호사']],
     work:['재개발·재건축, 명도·권리금 등 부동산 분쟁','부동산 매매, 임대차 거래 자문','개발사업과 공사 관련 계약','부동산 관련 소송'] }
 ];
 var PRACTICE = [
@@ -996,11 +996,11 @@ var ICON = {
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
 function person(id){return PEOPLE.filter(function(p){return p.id===id})[0]}
 function portrait(p, more){
-  var inner = p.photo ? '<img'+(p.cover?' class="is-cover"':'')+' data-asset="'+p.photo+'" alt="'+p.name+' 변호사">' : '<span class="soon">PROFILE</span><span class="glyph">'+p.glyph+'</span>';
+  var inner = p.photo ? '<img'+(p.cover?' class="is-cover"':'')+' data-asset="'+p.photo+'" alt="'+p.name+' 대표변호사">' : '<span class="soon">PROFILE</span><span class="glyph">'+p.glyph+'</span>';
   return '<div class="pf-img'+(p.cover?' has-cover':'')+'">'+inner+(more?'<span class="more">MORE VIEW '+ARROW+'</span>':'')+'</div>';
 }
 function whoLinks(ids){
-  return ids.map(function(id){var p=person(id);return '<li><a href="#people-'+p.id+'">'+p.name+' 변호사 <small>'+esc(p.field)+'</small></a></li>'}).join('');
+  return ids.map(function(id){var p=person(id);return '<li><a href="#people-'+p.id+'">'+p.name+' 대표변호사 <small>'+esc(p.field)+'</small></a></li>'}).join('');
 }
 function locHTML(){
   return '<div class="wrap loc-grid"><div><div class="sec-head rv"><h2>Location</h2><p class="ko">오시는 길</p><p class="desc">역삼역에서 가깝습니다.<br>방문 상담은 미리 시간을 정해 주시기 바랍니다.</p></div>'+
@@ -1021,7 +1021,7 @@ function renderStatic(){
     return '<a class="cc rv d'+(i%3+1)+'" href="#center-'+c.id+'"><span class="no">'+c.no+'</span><span class="en">'+c.en+'</span><h3>'+c.name+'</h3><p class="kw">'+c.kw+'</p>'+(c.ext?'<span class="ext">'+c.ext+'</span>':'')+'<span class="go">'+ARROW+'</span></a>';
   }).join('');
   document.getElementById('homePeople').innerHTML = PEOPLE.map(function(p,i){
-    return '<a class="pf rv d'+(i%4)+'" href="#people-'+p.id+'">'+portrait(p,true)+'<p class="pf-name">'+p.name+' 변호사</p><p class="pf-field">'+esc(p.field)+'</p></a>';
+    return '<a class="pf rv d'+(i%4)+'" href="#people-'+p.id+'">'+portrait(p,true)+'<p class="pf-name">'+p.name+' 대표변호사</p><p class="pf-field">'+esc(p.field)+'</p></a>';
   }).join('');
   document.getElementById('homeBiz').innerHTML = PRACTICE.map(function(a,i){
     return '<a class="bz rv d'+(i%4)+'" href="#practice-'+a.id+'"><h3>'+esc(a.name)+'</h3><svg class="ic" viewBox="0 0 64 64" aria-hidden="true">'+ICON[a.icon]+'</svg><span class="more">MORE VIEW '+ARROW+'</span></a>';
@@ -1039,7 +1039,7 @@ function renderStatic(){
 }
 function caseCard(c,i){
   var ctr = CENTERS.filter(function(x){return x.id===c.center})[0], p = c.who && person(c.who);
-  return '<article class="cs rv d'+(i%3)+'">'+(ctr?'<a class="tag" href="#center-'+ctr.id+'">'+ctr.name+'</a>':'')+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.sum)+'</p><span class="by">'+[p?p.name+' 변호사':'', c.year||''].filter(Boolean).join(' · ')+'</span></article>';
+  return '<article class="cs rv d'+(i%3)+'">'+(ctr?'<a class="tag" href="#center-'+ctr.id+'">'+ctr.name+'</a>':'')+'<h3>'+esc(c.title)+'</h3><p>'+esc(c.sum)+'</p><span class="by">'+[p?p.name+' 대표변호사':'', c.year||''].filter(Boolean).join(' · ')+'</span></article>';
 }
 function namesHTML(a){ return '<div class="tr-names">'+a.map(function(x){return '<span>'+esc(x.name)+(x.field?'<small>'+esc(x.field)+'</small>':'')+'</span>'}).join('')+'</div>'; }
 function renderProof(){
@@ -1075,12 +1075,12 @@ function renderPeople(id){
   var el = document.getElementById('peopleBody'), p = id && person(id);
   if(!p){
     el.innerHTML = '<div class="pl-say rv"><b>서울대 로스쿨 출신 대표변호사들이 직접 전담합니다.</b><p>격이 다른 법률서비스를 위해 법무법인 HSKY를 세웠습니다.</p></div><div class="pl-grid">'+PEOPLE.map(function(q,i){
-      return '<a class="pl rv d'+(i%4)+'" href="#people-'+q.id+'">'+portrait(q,true)+'<h3>'+q.name+'<small>변호사</small></h3><p>'+esc(q.field)+'</p></a>';
+      return '<a class="pl rv d'+(i%4)+'" href="#people-'+q.id+'">'+portrait(q,true)+'<h3>'+q.name+'<small>대표변호사</small></h3><p>'+esc(q.field)+'</p></a>';
     }).join('')+'</div>';
     return;
   }
   var rows = function(a){return a.map(function(r){return '<li>'+(r[0]?'<i>'+r[0]+'</i>':'')+'<span>'+esc(r[1])+'</span></li>'}).join('')};
-  el.innerHTML = '<div class="pd">'+portrait(p,false)+'<div><p class="lb">ATTORNEY</p><h2>'+p.name+'<small>변호사</small></h2>'+
+  el.innerHTML = '<div class="pd">'+portrait(p,false)+'<div><p class="lb">ATTORNEY</p><h2>'+p.name+'<small>대표변호사</small></h2>'+
     '<div class="tags">'+p.tags.map(function(t){return '<span>'+esc(t)+'</span>'}).join('')+'</div>'+
     '<p class="intro">'+esc(p.intro)+'</p>'+
     '<section><h3>학력</h3><ul>'+rows(p.edu)+'</ul></section>'+
