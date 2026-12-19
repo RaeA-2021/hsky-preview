@@ -15,7 +15,7 @@
 <meta property="og:image:height" content="630">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Baskervville:wght@500&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Baskervville:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* ───────── 기본 ───────── */
@@ -612,6 +612,144 @@ a:hover .more svg,.more:hover svg{transform:translateX(8px)}
   .hero h1{letter-spacing:.02em;margin-right:0;font-size:25px}
   .hero h1 strong{display:inline}
 }
+
+/* ═══ Davis Polk 레퍼런스판 (2026. 12. 19.) ═══ */
+:root{--latin:"Inter Tight","Pretendard Variable",sans-serif;--serif:var(--sans);--blue-l:#4a6d9c;--sky:#c9d7ea;--ink:#1a2233}
+body{color:var(--ink);letter-spacing:-.01em}
+.gnb>li>a{font-weight:500;font-size:16px;padding:10px 20px}
+.gnb>li+li::before{display:none}
+.gnb>li.cta>a{border-radius:4px}
+.hd.is-solid{box-shadow:0 1px 0 #dce1ea}
+/* 첫 화면 */
+.hero{height:auto;min-height:100vh;display:block;text-align:left;background:radial-gradient(70% 60% at 100% 0%,#2f5687 0%,rgba(47,86,135,0) 70%),linear-gradient(-14deg,#c9d7ea 0%,rgba(201,215,234,0) 34%),#002147}
+.hero .bg,.hero::after,.hero-info,.hero .scroll{display:none}
+.hero-in{max-width:var(--wrap);margin:0 auto;padding:190px var(--pad) 0}
+.hero h1{margin:0;font-weight:700;font-size:clamp(44px,5.6vw,84px);line-height:1.08;letter-spacing:-.035em}
+.hero-lead{margin-top:26px;font-size:20px;line-height:1.6;color:#d5deeb;max-width:640px}
+.hero-cards{margin-top:64px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:980px}
+.hero-cards a{display:flex;flex-direction:column;min-height:138px;padding:22px 22px 20px;border:1px solid rgba(255,255,255,.45);transition:background-color .2s,border-color .2s}
+.hero-cards a:hover{background:rgba(255,255,255,.08);border-color:#fff}
+.hero-cards .cat{font-family:var(--latin);font-size:14px;font-weight:500;color:#a9b8d0}
+.hero-cards b{margin-top:8px;font-size:23px;line-height:1.4;font-weight:700;letter-spacing:-.03em}
+.hero-cards .go{margin-top:auto;font-size:20px;line-height:1;font-weight:400;transition:transform .22s}.hero-cards a:hover .go{transform:translateX(6px)}
+.hero-wm{position:relative;margin-top:56px;font-family:var(--brand);font-weight:500;font-size:clamp(160px,27vw,400px);line-height:.74;letter-spacing:.06em;padding-left:calc(var(--pad) - .04em);color:#fff;height:.62em;overflow:hidden;pointer-events:none;user-select:none}
+/* 섹션 머리: 영문 이름을 세로로 세우고, 한글 제목을 크게 */
+.ctr .wrap,.subsec .wrap,.cases-sec .wrap,.pro>.wrap,.pro-band>.wrap,.biz .wrap,.loc>.wrap{position:relative;padding-left:calc(var(--pad) + 150px)}
+.sec-head{position:static;padding-top:110px}
+.sec-head::before{display:none}
+.sec-head h2{position:absolute;left:var(--pad);top:104px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--latin);font-weight:700;font-size:96px;line-height:1;letter-spacing:-.03em;color:var(--navy);white-space:nowrap}
+.ctr .sec-head h2{color:#a9b8d0}
+.sec-head .ko{margin-top:0;font-size:56px;line-height:1.1;font-weight:700;letter-spacing:-.04em;color:var(--ink)}
+.ctr .sec-head .ko{color:#fff}
+.sec-head .desc,.side-desc{font-family:var(--sans);font-weight:400;font-size:18px;line-height:1.6;color:#4a5263;letter-spacing:-.02em}
+.ctr .side-desc{color:#c9d3e6}
+.ctr-head,.sub-head,.pro-head,.biz-head{display:block;padding-bottom:48px}
+.side-desc{padding:18px 0 0;max-width:720px}
+.pro-say{font-size:18px}.pro-say b{font-size:24px}
+.ctr .wrap,.subsec .wrap,.biz .wrap{min-height:760px}
+.subsec .wrap{min-height:700px}
+.biz .wm{display:none}
+.ctr{background:radial-gradient(60% 70% at 100% 100%,#24497a 0%,rgba(36,73,122,0) 70%),#002147}
+/* 카드와 단추: 직각, 1px 선, 그림자 없음 */
+.cc{border-radius:0}
+.cc:hover{box-shadow:none;transform:translateY(-3px)}
+.cc .no,.cs .tag,.inc .n,.plan .tier,.values .n,.steps .n{font-family:var(--latin);color:var(--blue-l);font-weight:500;letter-spacing:0;font-size:14px}
+.cc .en{font-family:var(--latin)}
+.cc h3,.cs h3,.bz h3{letter-spacing:-.035em}
+.bz{border-color:#c5cee0}
+.more{font-family:var(--latin);font-size:15px;letter-spacing:0;font-weight:500}
+.hero-links a,.map-in .lk a,.plan a,.cta-band a,.send button,.rel a,.pill{border-radius:4px}
+.pro-band{background:linear-gradient(to bottom,transparent 0,transparent 210px,var(--navy) 210px,var(--navy) 100%)}
+/* 하위 페이지 머리: 사진 대신 흰색에서 옥스퍼드 블루로 넘어가는 그라데이션 */
+.sv{height:600px;display:block;text-align:left;color:var(--navy);background:linear-gradient(166deg,#fff 0%,#fff 46%,#c9d7ea 56%,#4a6d9c 68%,#002147 82%)}
+.sv .bg,.sv::after{display:none}
+.sv-in{position:relative;max-width:var(--wrap);margin:0 auto;height:100%;padding:150px var(--pad) 0 calc(var(--pad) + 150px)}
+.sv h1{position:absolute;left:var(--pad);top:140px;writing-mode:vertical-rl;transform:rotate(180deg);font-family:var(--latin);font-weight:700;font-size:96px;line-height:1;letter-spacing:-.03em;text-transform:none;white-space:nowrap}
+.sv p{margin:0;font-size:72px;font-weight:700;letter-spacing:-.045em;line-height:1.1;color:var(--ink)}
+.tabs a.is-on{font-weight:700}
+.split .lb,.pd .lb,.form .lb{font-family:var(--latin);color:var(--blue-l);text-transform:none;letter-spacing:0;font-weight:500;font-size:15px}
+.split h2{font-weight:700;letter-spacing:-.045em;line-height:1.1}
+.pd h2,.form h2{font-weight:700;letter-spacing:-.04em;line-height:1.15}
+.txt p.lead{font-size:28px;font-weight:500;line-height:1.4;color:var(--navy)}
+.steps h3,.plan-sec h3{font-family:var(--latin);font-weight:700;letter-spacing:-.03em}
+.box>button,.rel .t,.cta-band p{font-family:var(--sans)}
+/* 푸터: 짙은 옥스퍼드 블루, 대문자 소제목 */
+.ft{background:#00152e;color:rgba(239,240,245,.8)}
+.ft-nav{font-size:15px;font-weight:500;color:#fff}
+.ft-nav::before{content:"EXPLORE";width:100%;font-family:var(--latin);font-size:12px;font-weight:700;letter-spacing:1px;color:#a9b8d0;margin-bottom:4px}
+.ft .copy{font-family:var(--latin)}
+.ft .mark{color:rgba(255,255,255,.1)}
+
+/* 세로 이름이 등장할 때 튀지 않게: 머리 묶음은 위로 올라오는 움직임 없이 나타나기만 */
+.sec-head.rv,.sec-head.rv:not(.is-in){transform:none}
+/* 2차: 첫 화면 다음은 흰 바탕, 세로 이름 80px, 구성원 띠 없앰 */
+.ctr{background:#fff;color:var(--ink)}
+.ctr .sec-head h2{color:var(--navy)}
+.ctr .sec-head .ko{color:var(--ink)}
+.ctr .side-desc{color:#4a5263}
+.cc{border:1px solid #c5cee0}
+.cc:hover{border-color:var(--navy)}
+.sec-head h2{font-size:80px;top:106px;z-index:2}
+.ctr .wrap,.biz .wrap{min-height:660px}
+.subsec .wrap{min-height:600px}
+.pro-band{background:none!important}
+.pf{color:var(--ink)}
+.pf-field,.pf-name small{color:#5b6b85!important}
+
+/* 3차: 하위 페이지 머리글은 남색 글자, 세로 이름이 흰 부분에 오게 */
+body:not(:has([data-page="home"].is-on)) .hd{color:var(--navy)}
+body:not(:has([data-page="home"].is-on)) .hd .gnb>li.cta>a:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
+.sv{background:linear-gradient(172deg,#fff 0%,#fff 60%,#c9d7ea 71%,#4a6d9c 84%,#002147 97%)}
+.sv h1{font-size:80px;top:128px}
+.sv-in{padding-top:140px}
+.subsec .wrap{min-height:560px}
+
+/* 4차: 긴 센터 영문명은 두 줄로 */
+.sv h1#centerEn{font-size:0}.sv h1#centerEn::after{content:"Centers";font-size:80px}
+@media (max-width:1180px){
+  .sec-head h2,.sv h1{font-size:68px}
+  .ctr .wrap,.subsec .wrap,.cases-sec .wrap,.pro>.wrap,.pro-band>.wrap,.biz .wrap,.loc>.wrap{padding-left:calc(var(--pad) + 110px)}
+  .sv-in{padding-left:calc(var(--pad) + 110px)}
+  .sv p{font-size:56px}
+}
+@media (max-width:860px){
+  .hero-in{padding-top:120px}
+  .hero-lead{font-size:16.5px}
+  .hero-cards{grid-template-columns:1fr;gap:12px;margin-top:40px}
+  .hero-cards a{min-height:0}
+  .hero-wm{margin-top:40px}
+  .ctr .wrap,.subsec .wrap,.cases-sec .wrap,.pro>.wrap,.pro-band>.wrap,.biz .wrap,.loc>.wrap{padding-left:var(--pad);min-height:0}
+  .sec-head{padding-top:84px}
+  .sec-head h2{position:static;writing-mode:horizontal-tb;transform:none;font-size:15px;font-weight:600;letter-spacing:0;color:var(--blue-l);margin-bottom:8px}
+  .ctr .sec-head h2{color:#a9b8d0}
+  .sec-head .ko{font-size:34px}
+  .side-desc,.sec-head .desc{font-size:16px}
+  .sv{height:400px}
+  .sv-in{padding:110px var(--pad) 0}
+  .sv h1#centerEn::after{font-size:15px}.sv h1{position:static;writing-mode:horizontal-tb;transform:none;font-size:15px;font-weight:600;letter-spacing:0;color:var(--blue-l);margin-bottom:10px}
+  .sv p{font-size:40px}
+}
+
+/* 첫 화면 시안 D 확정 (2026. 12. 19.): 한 화면 높이, 큰 IVY는 화면 아래 끝에서 잘림 */
+:root{--sky:#9cc0ec}
+.hero{position:relative;height:100vh;max-height:100vh;min-height:720px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.hero-in{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:3vh}
+.hero h1{font-size:clamp(44px,min(5.2vw,8.6vh),84px)}
+.hero h1 .s{color:var(--sky)}
+.hero-lead{font-size:clamp(17px,1.35vw,21px)}
+.hero-cta{margin-top:5vh;display:flex;gap:28px;align-items:center}
+.hero-cta .f{padding:15px 34px;background:#fff;color:var(--navy);border-radius:4px;font-weight:700;font-size:16px;transition:background-color .2s}
+.hero-cta .f:hover{background:var(--sky)}
+.hero-cta .t{font-size:16px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px}
+.hero-cta .t:hover{border-color:#fff}
+.hero-vt{position:absolute;right:var(--pad);top:150px;writing-mode:vertical-rl;font-family:var(--latin);font-weight:700;font-size:min(8vw,12vh);line-height:1;letter-spacing:-.03em;color:var(--sky);opacity:.9;pointer-events:none}
+.hero-wm{flex:none;width:100%;max-width:var(--wrap);margin:auto auto 0!important;padding:0 0 0 calc(var(--pad) - .045em)!important;font-size:min(27vw,44vh);line-height:.74;height:.6em;overflow:hidden}
+@media (max-width:860px){
+  .hero{min-height:600px}
+  .hero-vt{display:none}
+  .hero-wm{font-size:46vw}
+  .hero-cta{flex-wrap:wrap;gap:18px}
+}
 </style>
 </head>
 <body>
@@ -651,11 +789,12 @@ a:hover .more svg,.more:hover svg{transform:translateX(8px)}
   <section class="hero">
     <div class="bg" data-bg="hero"></div>
     <div class="hero-in">
-      <p class="kick">LAW FIRM</p>
-      <h1>격이 다른 법률서비스<br><strong>IVY</strong>가 함께합니다</h1>
-      <p class="hero-sub">서울대 로스쿨 출신 대표변호사들이 상담부터 수행까지 직접 맡습니다.</p>
-      <div class="hero-links"><a href="#practice-corp">업무분야 보기</a><a href="#contact-form">상담 문의</a></div>
+      <h1>격이 다른 법률서비스<br><span class="s">IVY가 함께합니다</span></h1>
+      <p class="hero-lead">서울대 로스쿨 출신 대표변호사들이 상담부터 수행까지 직접 맡습니다.</p>
+      <div class="hero-cta"><a class="f" href="#contact-form">상담 문의</a><a class="t" href="#practice-corp">업무분야 보기 →</a></div>
     </div>
+    <div class="hero-vt" aria-hidden="true">Law Firm</div>
+    <div class="hero-wm" aria-hidden="true">IVY</div>
     <div class="hero-info">
       <dl><dt>Contact</dt><dd>02-000-0000</dd></dl>
       <dl><dt>Address</dt><dd>서울 강남구 역삼동 736-55 성보빌딩 7층</dd></dl>
