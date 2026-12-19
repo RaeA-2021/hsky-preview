@@ -732,7 +732,7 @@ body:not(:has([data-page="home"].is-on)) .hd .gnb>li.cta>a:hover{background:var(
 
 /* 첫 화면 시안 D 확정 (2026. 12. 19.): 한 화면 높이, 큰 IVY는 화면 아래 끝에서 잘림 */
 :root{--sky:#9cc0ec}
-.hero{position:relative;height:100vh;max-height:100vh;min-height:720px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
+.hero{position:relative;height:100vh;height:100svh;max-height:100vh;max-height:100svh;min-height:720px;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start}
 .hero-in{flex:1;width:100%;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:3vh}
 .hero h1{font-size:clamp(44px,min(5.2vw,8.6vh),84px)}
 .hero h1 .s{color:var(--sky)}
@@ -743,9 +743,9 @@ body:not(:has([data-page="home"].is-on)) .hd .gnb>li.cta>a:hover{background:var(
 .hero-cta .t{font-size:16px;font-weight:500;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:3px}
 .hero-cta .t:hover{border-color:#fff}
 .hero-vt{position:absolute;right:var(--pad);top:150px;writing-mode:vertical-rl;font-family:var(--latin);font-weight:700;font-size:min(8vw,12vh);line-height:1;letter-spacing:-.03em;color:var(--sky);opacity:.9;pointer-events:none}
-.hero-wm{flex:none;width:100%;max-width:var(--wrap);margin:auto auto 0!important;padding:0 0 0 calc(var(--pad) - .045em)!important;font-size:min(27vw,44vh);line-height:.74;height:.6em;overflow:hidden}
+.hero-wm{flex:none;width:100%;max-width:var(--wrap);margin:auto auto 0!important;padding:0 0 0 calc(var(--pad) - .045em)!important;font-size:min(27vw,44vh);font-size:min(27vw,44svh);line-height:.74;height:.6em;overflow:hidden}
 @media (max-width:860px){
-  .hero{min-height:600px}
+  .hero{min-height:520px}
   .hero-vt{display:none}
   .hero-wm{font-size:46vw}
   .hero-cta{flex-wrap:wrap;gap:18px}
